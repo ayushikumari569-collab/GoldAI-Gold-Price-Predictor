@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Price Alerts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/goldai-upgrade.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+    <h1>Gold Price Alerts</h1>
+    <p>Set your gold price notification limits</p>
+
+    <div class="card">
+        <h2>Current Gold Price</h2>
+        <h1>${{ "%.2f"|format(current_price) }}</h1>
+        <p>USD per troy ounce</p>
+    </div>
+
+    <div class="card">
+        <div class="card">
+    <h2>Email Notification</h2>
+
+    <form method="POST" action="/send-alert-email">
+        <label>Recipient Email Address</label>
+
+        <input
+            type="email"
+            name="recipient_email"
+            placeholder="Enter email address"
+            required
+        >
+
+        <button type="submit" class="btn">
+            Send Email Notification
+        </button>
+    </form>
+</div>
+        <h2>Create New Alert</h2>
+
+        <form method="POST">
+            <label>Target Gold Price</label>
+            <input
+                type="number"
+                name="target_price"
+                step="0.01"
+                min="0.01"
+                placeholder="Enter target price"
+                required
+            >
+
+            <label>Alert Condition</label>
+            <select name="alert_type" required>
+                <option value="above">Price goes above target</option>
+                <option value="below">Price goes below target</option>
+            </select>
+
+            <button type="submit" class="btn">Create Alert</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Your Price Alerts</h2>
+
+        {% for alert in alerts %}
+        <div class="card">
+            <h3>${{ "%.2f"|format(alert.target_price) }}</h3>
+
+            <p>
+                Condition:
+                {{ "Above" if alert.alert_type == "above" else "Below" }}
+            </p>
+
+            {% if alert.triggered %}
+                <p style="color:green;"><strong>Alert Triggered!</strong></p>
+            {% else %}
+                <p>Waiting for target price</p>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('delete_alert', alert_id=alert.id) }}">
+                <button type="submit" class="btn">Delete Alert</button>
+            </form>
+        </div>
+        {% else %}
+            <p>No alerts created yet.</p>
+        {% endfor %}
+    </div>
+
+    <a href="/">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

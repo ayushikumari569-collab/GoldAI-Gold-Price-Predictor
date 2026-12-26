@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance | GoldAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/goldai-upgrade.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+    <h1>AI Model Performance Analysis</h1>
+    <p>Selected AI Model: {{ metrics.model_name }}</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Mean Absolute Error (MAE)</h3>
+            <p>USD per troy ounce</p>
+            <h2>{{ "%.2f"|format(metrics.mae) }}</h2>
+            <p>USD per troy ounce</p>
+        </div>
+
+        <div class="card">
+            <h3>R² Score</h3>
+            <p>Previous-Day Baseline R²: {{ "%.4f"|format(metrics.baseline_r2) }}</p>
+            <h2>{{ "%.4f"|format(metrics.r2) }}</h2>
+            <p>Model evaluation score</p>
+        </div>
+
+        <div class="card">
+            <h3>Training Records</h3>
+            <h2>{{ metrics.train_records }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Testing Records</h3>
+            <h2>{{ metrics.test_records }}</h2>
+        </div>
+    </div>
+
+    <h2>Performance Interpretation</h2>
+    {% if metrics.r2 < 0 %}
+        <p>Model needs improvement. Its current R² score is below zero.</p>
+    {% elif metrics.r2 < 0.5 %}
+        <p>Model performance is limited and can be improved.</p>
+    {% else %}
+        <p>Model shows a positive R² score on the test dataset.</p>
+    {% endif %}
+
+    <p>
+        Note: These are historical test results, not a guarantee of
+        future gold prices. This model is for educational purposes.
+    </p>
+
+    <a href="/">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - GoldAI</title>
+    <style>
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial;
+            padding: 30px;
+        }
+        h1 { color: #e6bd55; }
+        .card {
+            background: #1d293b;
+            padding: 22px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1d293b;
+        }
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #39465a;
+            text-align: left;
+        }
+        th { color: #e6bd55; }
+        a { color: #e6bd55; }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/goldai-upgrade.css') }}">
+</head>
+<body>
+
+    <h1>GoldAI Admin Dashboard</h1>
+    <p>Welcome to Admin Panel</p>
+
+    <div class="card">
+        <h2>Total Registered Users: {{ total_users }}</h2>
+    </div>
+
+    <div class="card">
+        <h2>Registered Users</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+            </tr>
+
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <p><a href="/">Back to Dashboard</a></p>
+    <p><a href="/logout">Logout</a></p>
+
+</body>
+</html>

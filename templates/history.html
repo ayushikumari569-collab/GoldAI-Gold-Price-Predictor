@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction History | GoldAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/goldai-upgrade.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>GOLD<span>AI</span></h2>
+    <p class="side-label">MAIN MENU</p>
+    <a href="/">🏠 Dashboard</a>
+    <a href="/history">📊 Prediction History</a>
+    <a href="/about">ℹ️ About Project</a>
+</div>
+
+<div class="main-content">
+    <header>
+        <div>
+            <h1>Prediction History</h1>
+            <p>All previously generated predictions</p>
+        </div>
+    </header>
+
+    <section class="history-section">
+        <h2>All Prediction Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Current Price</th>
+                    <th>Predicted Price</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in records %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>${{ "%.2f"|format(item.gold_price) }}</td>
+                    <td>${{ "%.2f"|format(item.predicted_price) }}</td>
+                    <td>{{ item.prediction_date }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No prediction history available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <br>
+        <a href="/">← Back to Dashboard</a>
+    </section>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Gold Price Forecast</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/goldai-upgrade.css') }}">
+</head>
+
+<body>
+<div class="main-content">
+
+    <h1>AI Future Gold Price Forecast</h1>
+    <p>Experimental gold price estimates</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Latest Historical Price</h3>
+            <h2>${{ latest_price }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>7-Day Estimated Price</h3>
+            <h2>${{ forecast_7[-1] }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>30-Day Estimated Price</h3>
+            <h2>${{ forecast_30[-1] }}</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Next 7 Days Forecast</h2>
+        <canvas id="chart7"></canvas>
+    </div>
+
+    <div class="card">
+        <h2>Next 30 Days Forecast</h2>
+        <canvas id="chart30"></canvas>
+    </div>
+
+    <p>
+        Note: These are experimental trend-based estimates,
+        not guaranteed market prices or financial advice.
+        Unit: USD per troy ounce.
+    </p>
+
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+<script>
+const forecast7 = {{ forecast_7 | tojson }};
+const forecast30 = {{ forecast_30 | tojson }};
+
+new Chart(document.getElementById("chart7"), {
+    type: "line",
+    data: {
+        labels: forecast7.map((_, i) => "Day " + (i + 1)),
+        datasets: [{
+            label: "7-Day Estimated Gold Price",
+            data: forecast7,
+            borderColor: "#d4af37",
+            tension: 0.3
+        }]
+    }
+});
+
+new Chart(document.getElementById("chart30"), {
+    type: "line",
+    data: {
+        labels: forecast30.map((_, i) => "Day " + (i + 1)),
+        datasets: [{
+            label: "30-Day Estimated Gold Price",
+            data: forecast30,
+            borderColor: "#2878b5",
+            tension: 0.3
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

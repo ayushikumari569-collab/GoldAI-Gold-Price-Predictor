@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Calculator | GoldAI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .calculator-box {
+            background: #1b1c22;
+            border: 1px solid #70552c;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 750px;
+            margin-top: 25px;
+        }
+
+        .calculator-box label {
+            display: block;
+            margin: 18px 0 9px;
+            color: #e7b84f;
+        }
+
+        .calculator-box input,
+        .calculator-box select {
+            width: 100%;
+            padding: 14px;
+            background: #292a30;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        .calculator-box button {
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: #d9a441;
+            color: #111;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            background: #302719;
+            border: 1px solid #d9a441;
+            border-radius: 10px;
+            line-height: 2;
+        }
+
+        .result-box h2 {
+            color: #e7b84f;
+        }
+
+        .result-box strong {
+            color: #f1c46a;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/goldai-upgrade.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>GOLD<span>AI</span></h2>
+    <p class="side-label">MAIN MENU</p>
+
+    <a href="/">🏠 Dashboard</a>
+    <a href="/history">📊 Prediction History</a>
+    <a href="/calculator">🧮 Gold Calculator</a>
+    <a href="/about">ℹ️ About Project</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Gold Price Calculator</h1>
+            <p>Calculate estimated gold value in Indian Rupees</p>
+        </div>
+    </header>
+
+    <div class="calculator-box">
+
+        <h2>Calculate Your Gold Value</h2>
+
+        <label>Gold Purity</label>
+
+        <select id="purity">
+            <option value="24">24K Gold</option>
+            <option value="22">22K Gold</option>
+            <option value="18">18K Gold</option>
+        </select>
+
+        <label>Today's 24K Gold Rate (₹ per gram)</label>
+
+        <input type="number" id="rate"
+        placeholder="Example: 13000" min="0" step="0.01">
+
+        <label>Gold Weight (in grams)</label>
+
+        <input type="number" id="weight"
+        placeholder="Enter weight" min="0" step="0.01">
+
+        <label>Making Charges (%)</label>
+
+        <input type="number" id="making"
+        value="0" min="0" max="100" step="0.01">
+
+        <button onclick="calculateGold()">
+            Calculate Gold Price
+        </button>
+
+        <div class="result-box" id="result">
+
+            <h2>Calculation Result</h2>
+
+            <p>Gold Value: ₹<strong id="goldValue"></strong></p>
+
+            <p>Making Charges: ₹<strong id="makingValue"></strong></p>
+
+            <p>GST (3%): ₹<strong id="gstValue"></strong></p>
+
+            <hr>
+
+            <h2>Final Estimated Amount</h2>
+
+            <h2>₹<span id="finalValue"></span></h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function calculateGold() {
+
+    const purity = Number(document.getElementById("purity").value);
+    const rate = Number(document.getElementById("rate").value);
+    const weight = Number(document.getElementById("weight").value);
+    const making = Number(document.getElementById("making").value);
+
+    if (
+        !Number.isFinite(rate) ||
+        !Number.isFinite(weight) ||
+        !Number.isFinite(making) ||
+        rate <= 0 ||
+        weight <= 0 ||
+        making < 0 ||
+        making > 100
+    ) {
+        alert("Please enter valid positive values.");
+        return;
+    }
+
+    const goldRate = rate * (purity / 24);
+
+    const goldValue = goldRate * weight;
+
+    const makingValue = goldValue * making / 100;
+
+    const subtotal = goldValue + makingValue;
+
+    const gstValue = subtotal * 0.03;
+
+    const finalValue = subtotal + gstValue;
+
+    document.getElementById("goldValue").innerText =
+        goldValue.toFixed(2);
+
+    document.getElementById("makingValue").innerText =
+        makingValue.toFixed(2);
+
+    document.getElementById("gstValue").innerText =
+        gstValue.toFixed(2);
+
+    document.getElementById("finalValue").innerText =
+        finalValue.toFixed(2);
+
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>

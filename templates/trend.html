@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Price Trend | GoldAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/goldai-upgrade.css') }}">
+</head>
+<body>
+
+<div class="main-content">
+    <h1>Gold Price Trend Analysis</h1>
+    <p>Historical Gold Price Movement - Last 30 Records</p>
+
+    <div class="card">
+        <canvas id="trendChart"></canvas>
+    </div>
+
+    <p>Source: Historical Yahoo Finance dataset (GC=F).</p>
+    <p>This chart shows historical prices, not guaranteed future prices.</p>
+
+    <a href="/">Back to Dashboard</a>
+</div>
+
+<script>
+const dates = {{ dates | tojson }};
+const prices = {{ prices | tojson }};
+
+new Chart(document.getElementById("trendChart"), {
+    type: "line",
+    data: {
+        labels: dates,
+        datasets: [{
+            label: "Gold Price (USD per troy ounce)",
+            data: prices,
+            borderColor: "#d4af37",
+            backgroundColor: "rgba(212,175,55,0.15)",
+            fill: true,
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true }
+        },
+        scales: {
+            y: { beginAtZero: false }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

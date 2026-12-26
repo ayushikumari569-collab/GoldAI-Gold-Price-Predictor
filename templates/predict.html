@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Gold Prediction | GoldAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/goldai-upgrade.css') }}">
+</head>
+<body>
+<div class="sidebar">
+    <h2>GOLD<span>AI</span></h2>
+    <p class="side-label">MAIN MENU</p>
+    <a href="/">🏠 Dashboard</a>
+    <a href="/history">📊 Prediction History</a>
+    <a href="/calculator">🧮 Gold Calculator</a>
+    <a href="/performance">📊 Model Performance</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+<main class="main-content">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">GOLDAI • MACHINE LEARNING</p>
+            <h1>Manual Gold Price Prediction</h1>
+            <p>Enter historical price features to generate an educational model estimate.</p>
+        </div>
+        <a class="btn btn-secondary" href="/">← Dashboard</a>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}
+        <div class="notice">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <section class="panel form-panel">
+        <h2>Prediction Inputs</h2>
+        <p class="muted">Use values from the same dataset and price unit used to train the model.</p>
+        <form method="POST" action="{{ url_for('predict') }}" class="prediction-form">
+            <label>Previous Day Price
+                <input type="number" step="any" min="0" name="Previous_Day" required placeholder="Enter previous day's price">
+            </label>
+            <label>Previous 2 Days Price
+                <input type="number" step="any" min="0" name="Previous_2_Days" required placeholder="Enter price from 2 days ago">
+            </label>
+            <label>Previous 3 Days Price
+                <input type="number" step="any" min="0" name="Previous_3_Days" required placeholder="Enter price from 3 days ago">
+            </label>
+            <label>Previous 7 Days Price
+                <input type="number" step="any" min="0" name="Previous_7_Days" required placeholder="Enter price from 7 days ago">
+            </label>
+            <label>7-Day Moving Average
+                <input type="number" step="any" min="0" name="Moving_Average_7" required placeholder="Enter 7-day average">
+            </label>
+            <label>30-Day Moving Average
+                <input type="number" step="any" min="0" name="Moving_Average_30" required placeholder="Enter 30-day average">
+            </label>
+            <button type="submit" class="btn">Predict Gold Price →</button>
+        </form>
+    </section>
+
+    {% if predicted_price is defined %}
+    <section class="result-panel">
+        <p class="eyebrow">MODEL OUTPUT</p>
+        <h2>Predicted Gold Price</h2>
+        <div class="result-number">{{ "%.2f"|format(predicted_price) }}</div>
+        <p class="muted">This is an educational estimate, not a guaranteed future market price.</p>
+        <a href="/history" class="btn btn-secondary">View Prediction History</a>
+    </section>
+    {% endif %}
+</main>
+</body>
+</html>
