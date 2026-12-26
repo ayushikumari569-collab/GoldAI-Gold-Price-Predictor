@@ -1,3 +1,4 @@
+
 # GoldAI – Advanced Gold Price Predictor
 
 ## Project Overview
@@ -78,3 +79,4 @@ Predictions are educational estimates based on the available dataset and model. 
 
 ## Developed As
 Final Year Major Project – Computer Science and Engineering
+
