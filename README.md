@@ -1,82 +1,108 @@
-
 # GoldAI – Advanced Gold Price Predictor
 
 ## Project Overview
-GoldAI is a Machine Learning based web application designed to analyze historical gold prices and generate gold price predictions.
+GoldAI is a Machine Learning Based Web Application designed to analyze historical gold prices and generate gold price predictions through an interactive web dashboard.
 
-## Features
+## Key Features
 - Gold Price Prediction
 - Manual Prediction Form
 - Prediction History
 - Gold Price Trend Analysis
 - Yearly Price Analysis
 - Model Performance Dashboard
-- Price Calculator
-- Email Price Alerts
-- PDF Report Generation
+- Gold Price Calculator
 - User Registration and Login
-- Admin Dashboard
+- Email Notifications
+- Downloadable Prediction Reports
 
 ## Technologies Used
-- Python
-- Flask
-- Machine Learning
-- Pandas
-- NumPy
-- Scikit-learn
-- SQLite Database
+
+**Frontend:**
 - HTML
 - CSS
 - JavaScript
-- Matplotlib / ReportLab
+- Bootstrap
+
+**Backend:**
+- Python
+- Flask
+
+**Machine Learning & Data Analysis:**
+- Pandas
+- NumPy
+- Scikit-learn
+
+**Development Tools:**
+- Visual Studio Code
+- Git
+- GitHub
 
 ## Project Structure
+
 ```text
-GOLD_PRICE_PREDICTOR/
+GoldAI-Gold-Price-Predictor/
 │
 ├── app.py
-├── database.py
-├── gold_model.pkl
-├── model_metrics.pkl
-├── features.pkl
-├── data/
+├── gold_price_predictor.py
 ├── templates/
 ├── static/
+├── dataset/
+├── models/
 ├── README.md
 └── requirements.txt
 ```
 
-## Installation
+## Installation and Setup
 
-1. Install Python.
-2. Open the project folder in VS Code.
-3. Install dependencies:
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/ayushikumari569-collab/GoldAI-Gold-Price-Predictor.git
+```
+
+### 2. Open Project Folder
+
+```bash
+cd GoldAI-Gold-Price-Predictor
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Run the application:
+### 4. Run Application
 
 ```bash
 python app.py
 ```
 
-5. Open in browser:
+### 5. Open in Browser
 
 ```text
-http://127.0.0.1:5000/
+http://127.0.0.1:5000
 ```
 
-## Database
-SQLite is used to store user accounts and prediction history.
+## Project Objectives
+- Analyze historical gold price data.
+- Apply Machine Learning for price prediction.
+- Provide an interactive dashboard.
+- Help users understand gold price trends.
+- Display prediction history and model performance.
 
-## Machine Learning
-The application loads a trained Machine Learning model and uses historical price-related features to generate predictions.
+## Future Enhancements
+- Real-time gold price integration.
+- Advanced Machine Learning models.
+- Improved prediction accuracy.
+- Interactive data visualization.
+- Mobile-friendly dashboard.
 
-## Disclaimer
-Predictions are educational estimates based on the available dataset and model. They are not guaranteed future market prices or financial advice.
+## Author
+**Ayushi Kumari**
 
-## Developed As
-Final Year Major Project – Computer Science and Engineering
+## Project Type
+Final Year Academic Project
 
+## License
+This project is developed for educational and academic purposes.
