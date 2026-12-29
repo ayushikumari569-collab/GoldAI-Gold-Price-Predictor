@@ -106,3 +106,13 @@ Final Year Academic Project
 
 ## License
 This project is developed for educational and academic purposes.
+## Project Screenshots
+
+### Dashboard
+![GoldAI Dashboard](Screenshot%202026-12-29%20193121.png)
+
+### Gold Price Prediction
+![Gold Price Prediction](Screenshot%202026-12-29%20193244.png)
+
+### Gold Price Trend
+![Gold Price Trend](Screenshot%202026-12-29%20193312.png)
