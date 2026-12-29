@@ -13,6 +13,8 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib import colors
 from datetime import datetime
 from database import get_db, create_tables
+# Initialize database when Flask starts on Render
+create_tables()
 from dotenv import load_dotenv
 from flask_mail import Mail, Message
 import os
